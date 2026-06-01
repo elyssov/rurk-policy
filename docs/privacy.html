@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RURK — Privacy Policy</title>
+  <style>
+    body { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; background: #f3e4c2; line-height: 1.6; }
+    h1 { color: #2a1b0a; border-bottom: 2px solid #2a1b0a; padding-bottom: 6px; }
+    h2 { color: #2a1b0a; margin-top: 32px; }
+    a { color: #b4520f; }
+    code { background: #e6d4a8; padding: 2px 5px; border-radius: 3px; }
+    p.meta { color: #6e5a36; font-size: 12px; }
+    .lang { float: right; font-size: 13px; }
+    .lang a { margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="lang"><a href="./privacy-ru.html">RU</a><a href="./privacy-vi.html">VI</a></div>
+  <h1>RURK — Privacy Policy</h1>
+  <p class="meta">Last updated: 2 June 2026 · Effective for app version 1.5.3 and later.</p>
+
+  <h2>1. What this is</h2>
+  <p>RURK (Radical Universal Roleplay Kit) is an Android companion application for the RURK tabletop role-playing game system, developed by Evgenii Lisovskii (the «Developer»). This document explains exactly what information the app handles. Short version: <strong>no personal data leaves your device; the app cannot reach any server controlled by the Developer.</strong></p>
+
+  <h2>2. Data we do NOT collect</h2>
+  <ul>
+    <li>No account, sign-in, or username — RURK has no online identity layer.</li>
+    <li>No analytics SDK is integrated (no Firebase Analytics, Google Analytics, Crashlytics, Amplitude, Mixpanel, AppsFlyer, etc.).</li>
+    <li>No advertising SDK is integrated. No ads are shown.</li>
+    <li>No location, contacts, microphone, camera, calendar, SMS, call log, accelerometer, or other sensor data is read.</li>
+    <li>No personal data is transmitted to any server controlled by the Developer or to any third party.</li>
+    <li>No tracking identifier (advertising ID, Android ID, Firebase Installation ID, etc.) is read or transmitted.</li>
+  </ul>
+
+  <h2>3. Network permissions and how they are used</h2>
+  <p>RURK declares the following Android permissions in its manifest:</p>
+  <ul>
+    <li><code>android.permission.INTERNET</code></li>
+    <li><code>android.permission.ACCESS_NETWORK_STATE</code></li>
+    <li><code>android.permission.ACCESS_WIFI_STATE</code></li>
+    <li><code>android.permission.CHANGE_WIFI_MULTICAST_STATE</code></li>
+  </ul>
+  <p>These permissions are used <strong>exclusively for the optional local Wi-Fi multiplayer feature</strong>: when a game master and players are sitting at the same table and connected to the same local Wi-Fi network, the app can establish a peer-to-peer link between their devices to share session timers, dice rolls, clues, and short text messages. Specifically:</p>
+  <ul>
+    <li>The master device opens a local TCP <code>ServerSocket</code> on a system-assigned port and publishes a service via Android's Network Service Discovery (NSD) with the name <code>RURK-&lt;PIN&gt;</code>, where <code>&lt;PIN&gt;</code> is a 4-digit code shown only on the master's screen.</li>
+    <li>Player devices, on the same Wi-Fi network, scan for the service via NSD and connect using the PIN.</li>
+    <li>Once connected, devices exchange short newline-delimited strings (e.g. <code>TIMER:60</code>, <code>ROLL:42</code>, <code>CLUE:…</code>, <code>TXT:…</code>) directly between each other.</li>
+    <li>No data passes through any server. No outbound internet connection is established to any host controlled by the Developer. The local session traffic stays on your Wi-Fi network and never reaches the public internet.</li>
+  </ul>
+  <p>You can use the entire application without ever activating the local-multiplayer feature; in that case no network traffic is generated at all.</p>
+
+  <h2>4. Data the app stores locally on YOUR device</h2>
+  <p>To make the app useful, the app saves the following on your device only, using Android's standard <code>DataStore Preferences</code> and the app's private file storage:</p>
+  <ul>
+    <li>Your chosen interface language (en / ru / vi)</li>
+    <li>Your character sheets (attributes, skills, perks, inventory, name and short biographical notes that YOU wrote about your character)</li>
+    <li>Your custom modules, scenarios, settings, and any custom content you author within the app</li>
+    <li>Saved game-session state (timers, last-roll history, GM notes you wrote for yourself)</li>
+    <li>Reading progress in the rulebook</li>
+  </ul>
+  <p>This data never leaves the device. It is deleted automatically when you uninstall RURK. There is no cloud sync, no automatic backup to the Developer's servers, no telemetry of any kind.</p>
+  <p><strong>Google Play backup:</strong> Android's standard auto-backup feature, if enabled by the user in their Google Account settings, may include the app's data directory in the user's encrypted Google Drive backup. This is a service operated by Google, governed by Google's own privacy policy; the Developer has no access to it. You can disable auto-backup for RURK in your Android system settings at any time.</p>
+
+  <h2>5. Custom-content imports</h2>
+  <p>RURK allows you to import custom content (modules, scenarios, images) from your device's file system using Android's standard Storage Access Framework / Photo Picker. When you do so:</p>
+  <ul>
+    <li>The app reads only files you explicitly select via the system file picker.</li>
+    <li>Imported files are copied to the app's private storage and never transmitted off-device.</li>
+    <li>The app does not scan, index, or analyse any other files on your device.</li>
+  </ul>
+
+  <h2>6. Permissions the app does NOT request</h2>
+  <ul>
+    <li>No camera permission. RURK does not access your camera.</li>
+    <li>No microphone permission. RURK does not record audio.</li>
+    <li>No location permission.</li>
+    <li>No contacts permission.</li>
+    <li>No SMS / call-log permission.</li>
+  </ul>
+
+  <h2>7. Children</h2>
+  <p>RURK contains literary content (vignettes, story fragments) intended for an adult audience and discussing themes such as violence, mortality, and the supernatural in a tabletop-RPG context. The app is suitable for ages 16+ in our classification. Because no personal data is collected from any user regardless of age, RURK is automatically compliant with COPPA, GDPR-K, and analogous regulations protecting children's privacy.</p>
+
+  <h2>8. Third-party content and trademarks</h2>
+  <p>The literary content of RURK (lore, vignettes, characters, settings, including but not limited to the «ORPP» modern paranormal Russia setting and the «Eternal City» fantasy setting) is original work by the Developer and contributors. Any resemblance to real persons, institutions, brand names, or works in third-party copyright is either coincidental, used as historical or cultural reference under fair-use principles, or licensed.</p>
+  <p>If you are a rights-holder with a concern about any specific piece of content, write to <a href="mailto:elyssov@gmail.com">elyssov@gmail.com</a> and the matter will be resolved promptly.</p>
+
+  <h2>9. Changes to this policy</h2>
+  <p>If a future version of RURK ever introduces analytics, ads, online sync, or any other data-collection mechanism that this policy does not currently disclose, this policy will be updated to disclose precisely what is collected and why, and an in-app notice will be shown <em>before</em> any such data leaves your device.</p>
+
+  <h2>10. Contact</h2>
+  <p><strong>Evgenii Lisovskii</strong><br>
+  <a href="mailto:elyssov@gmail.com">elyssov@gmail.com</a></p>
+
+  <p class="meta" style="margin-top:40px">
+    This page is hosted at <a href="https://elyssov.github.io/rurk-policy/privacy.html">elyssov.github.io/rurk-policy/privacy.html</a> and is the canonical, version-controlled location of the policy.
+  </p>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RURK — Chính sách bảo mật</title>
+  <style>
+    body { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; background: #f3e4c2; line-height: 1.6; }
+    h1 { color: #2a1b0a; border-bottom: 2px solid #2a1b0a; padding-bottom: 6px; }
+    h2 { color: #2a1b0a; margin-top: 32px; }
+    a { color: #b4520f; }
+    code { background: #e6d4a8; padding: 2px 5px; border-radius: 3px; }
+    p.meta { color: #6e5a36; font-size: 12px; }
+    .lang { float: right; font-size: 13px; }
+    .lang a { margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="lang"><a href="./privacy.html">EN</a><a href="./privacy-ru.html">RU</a></div>
+  <h1>RURK — Chính sách bảo mật</h1>
+  <p class="meta">Cập nhật: 2 tháng 6, 2026 · Áp dụng cho phiên bản 1.5.3 trở lên.</p>
+
+  <h2>1. Tài liệu này là gì</h2>
+  <p>RURK (Radical Universal Roleplay Kit) là ứng dụng Android đồng hành cho hệ thống nhập vai bàn RURK, do Evgenii Lisovskii («Nhà phát triển») phát triển. Tài liệu này giải thích chính xác ứng dụng xử lý thông tin gì. Tóm tắt: <strong>không có dữ liệu cá nhân nào rời khỏi thiết bị của bạn; ứng dụng về mặt kỹ thuật không thể kết nối với bất kỳ máy chủ nào do Nhà phát triển kiểm soát.</strong></p>
+
+  <h2>2. Dữ liệu chúng tôi KHÔNG thu thập</h2>
+  <ul>
+    <li>Không tài khoản, không đăng nhập, không tên người dùng — RURK không có lớp định danh trực tuyến.</li>
+    <li>Không tích hợp SDK phân tích nào (không có Firebase Analytics, Google Analytics, Crashlytics, Amplitude, Mixpanel, AppsFlyer, v.v.).</li>
+    <li>Không tích hợp SDK quảng cáo. Không hiển thị quảng cáo.</li>
+    <li>Không đọc: vị trí, danh bạ, micrô, máy ảnh, lịch, SMS, nhật ký cuộc gọi, gia tốc kế hoặc cảm biến khác.</li>
+    <li>Không có dữ liệu cá nhân nào được truyền đến máy chủ của Nhà phát triển hoặc bên thứ ba.</li>
+    <li>Không đọc và không truyền mã định danh theo dõi (Advertising ID, Android ID, Firebase Installation ID, v.v.).</li>
+  </ul>
+
+  <h2>3. Quyền mạng và cách sử dụng</h2>
+  <p>RURK khai báo các quyền Android sau trong manifest:</p>
+  <ul>
+    <li><code>android.permission.INTERNET</code></li>
+    <li><code>android.permission.ACCESS_NETWORK_STATE</code></li>
+    <li><code>android.permission.ACCESS_WIFI_STATE</code></li>
+    <li><code>android.permission.CHANGE_WIFI_MULTICAST_STATE</code></li>
+  </ul>
+  <p>Các quyền này được sử dụng <strong>chỉ dành cho tính năng đa người chơi qua Wi-Fi cục bộ tùy chọn</strong>: khi quản trò và các người chơi ngồi cùng bàn và kết nối cùng mạng Wi-Fi cục bộ, ứng dụng có thể thiết lập kết nối peer-to-peer giữa các thiết bị của họ để chia sẻ bộ đếm thời gian phiên, tung xúc xắc, gợi ý và tin nhắn văn bản ngắn. Cụ thể:</p>
+  <ul>
+    <li>Thiết bị của quản trò mở <code>ServerSocket</code> TCP cục bộ trên cổng do hệ thống chỉ định và xuất bản dịch vụ qua Android Network Service Discovery (NSD) với tên <code>RURK-&lt;PIN&gt;</code>, trong đó <code>&lt;PIN&gt;</code> là mã 4 chữ số chỉ hiển thị trên màn hình của quản trò.</li>
+    <li>Thiết bị người chơi, cùng mạng Wi-Fi, quét dịch vụ qua NSD và kết nối bằng PIN.</li>
+    <li>Sau khi kết nối, các thiết bị trao đổi các chuỗi ngắn phân cách bằng dòng mới (ví dụ: <code>TIMER:60</code>, <code>ROLL:42</code>, <code>CLUE:…</code>, <code>TXT:…</code>) trực tiếp với nhau.</li>
+    <li>Không có dữ liệu nào đi qua máy chủ. Không có kết nối internet đi ra ngoài nào được thiết lập đến máy chủ do Nhà phát triển kiểm soát. Lưu lượng phiên cục bộ ở trong mạng Wi-Fi của bạn và không bao giờ đi đến internet công cộng.</li>
+  </ul>
+  <p>Bạn có thể sử dụng toàn bộ ứng dụng mà không bao giờ kích hoạt tính năng đa người chơi cục bộ; trong trường hợp đó không có lưu lượng mạng nào được tạo ra.</p>
+
+  <h2>4. Dữ liệu ứng dụng lưu CỤC BỘ trên thiết bị của BẠN</h2>
+  <p>Để ứng dụng hữu ích, nó lưu trữ trên thiết bị (qua API tiêu chuẩn Android <code>DataStore Preferences</code> và bộ lưu trữ tệp riêng của ứng dụng) những điều sau:</p>
+  <ul>
+    <li>Ngôn ngữ giao diện đã chọn (vi / en / ru)</li>
+    <li>Phiếu nhân vật của bạn (thuộc tính, kỹ năng, perks, kho vật phẩm, tên và ghi chú tiểu sử ngắn mà BẠN viết về nhân vật của mình)</li>
+    <li>Các module, kịch bản, thế giới tùy chỉnh và bất kỳ nội dung tùy chỉnh nào bạn tạo trong ứng dụng</li>
+    <li>Trạng thái phiên trò chơi đã lưu (bộ đếm thời gian, lịch sử tung xúc xắc gần nhất, ghi chú quản trò bạn viết cho bản thân)</li>
+    <li>Tiến độ đọc rulebook</li>
+  </ul>
+  <p>Dữ liệu này không bao giờ rời khỏi thiết bị. Nó tự động bị xóa khi bạn gỡ cài đặt RURK. Không có đồng bộ đám mây, không có sao lưu tự động đến máy chủ của Nhà phát triển, không có telemetry dưới bất kỳ hình thức nào.</p>
+  <p><strong>Sao lưu Google Play:</strong> Tính năng tự động sao lưu tiêu chuẩn của Android, nếu được người dùng bật trong cài đặt Google Account, có thể bao gồm thư mục dữ liệu của ứng dụng trong bản sao lưu Google Drive được mã hóa của người dùng. Đây là dịch vụ do Google vận hành, được quản lý bởi chính sách bảo mật riêng của Google; Nhà phát triển không có quyền truy cập. Bạn có thể tắt tự động sao lưu cho RURK trong cài đặt hệ thống Android bất cứ lúc nào.</p>
+
+  <h2>5. Nhập nội dung tùy chỉnh</h2>
+  <p>RURK cho phép bạn nhập nội dung tùy chỉnh (module, kịch bản, hình ảnh) từ hệ thống tệp của thiết bị bằng Storage Access Framework / Photo Picker tiêu chuẩn của Android. Khi bạn làm điều này:</p>
+  <ul>
+    <li>Ứng dụng chỉ đọc các tệp bạn chọn rõ ràng qua bộ chọn tệp hệ thống.</li>
+    <li>Tệp đã nhập được sao chép vào bộ lưu trữ riêng của ứng dụng và không bao giờ được truyền ra khỏi thiết bị.</li>
+    <li>Ứng dụng không quét, lập chỉ mục hoặc phân tích bất kỳ tệp nào khác trên thiết bị.</li>
+  </ul>
+
+  <h2>6. Quyền mà ứng dụng KHÔNG yêu cầu</h2>
+  <ul>
+    <li>Không có quyền máy ảnh. RURK không truy cập máy ảnh của bạn.</li>
+    <li>Không có quyền micrô. RURK không ghi âm.</li>
+    <li>Không có quyền vị trí.</li>
+    <li>Không có quyền danh bạ.</li>
+    <li>Không có quyền SMS / nhật ký cuộc gọi.</li>
+  </ul>
+
+  <h2>7. Trẻ em</h2>
+  <p>RURK chứa nội dung văn học (vignette, đoạn truyện) dành cho khán giả người lớn và đề cập đến các chủ đề như bạo lực, cái chết và siêu nhiên trong bối cảnh nhập vai bàn. Ứng dụng phù hợp cho độ tuổi 16+ theo phân loại của chúng tôi. Vì không có dữ liệu cá nhân nào được thu thập từ bất kỳ người dùng nào ở bất kỳ độ tuổi nào, RURK tự động tuân thủ COPPA, GDPR-K và các quy định tương tự bảo vệ quyền riêng tư trẻ em.</p>
+
+  <h2>8. Nội dung bên thứ ba và thương hiệu</h2>
+  <p>Nội dung văn học của RURK (lore, vignette, nhân vật, bối cảnh, bao gồm nhưng không giới hạn ở bối cảnh «ORPP» — Nga siêu nhiên hiện đại và bối cảnh «Thành phố Vĩnh cửu» — fantasy) là tác phẩm gốc của Nhà phát triển và những người đóng góp. Bất kỳ sự tương đồng nào với người thật, tổ chức, tên thương hiệu hoặc tác phẩm trong bản quyền bên thứ ba đều là tình cờ, được sử dụng như tham chiếu lịch sử hoặc văn hóa theo nguyên tắc sử dụng hợp lý, hoặc được cấp phép.</p>
+  <p>Nếu bạn là chủ sở hữu quyền và có thắc mắc về bất kỳ phần nội dung cụ thể nào, hãy viết đến <a href="mailto:elyssov@gmail.com">elyssov@gmail.com</a>, vấn đề sẽ được giải quyết nhanh chóng.</p>
+
+  <h2>9. Thay đổi đối với chính sách này</h2>
+  <p>Nếu phiên bản tương lai của RURK giới thiệu phân tích, quảng cáo, đồng bộ trực tuyến hoặc bất kỳ cơ chế thu thập dữ liệu nào khác mà chính sách này hiện không tiết lộ, chính sách này sẽ được cập nhật để tiết lộ chính xác những gì được thu thập và tại sao. Trước khi bất kỳ dữ liệu nào rời khỏi thiết bị của bạn, một thông báo trong ứng dụng sẽ được hiển thị.</p>
+
+  <h2>10. Liên hệ</h2>
+  <p><strong>Evgenii Lisovskii</strong><br>
+  <a href="mailto:elyssov@gmail.com">elyssov@gmail.com</a></p>
+
+  <p class="meta" style="margin-top:40px">
+    Trang này được lưu trữ tại <a href="https://elyssov.github.io/rurk-policy/privacy-vi.html">elyssov.github.io/rurk-policy/privacy-vi.html</a> và là vị trí chính tắc, được kiểm soát phiên bản của chính sách.
+  </p>
+</body>
+</html>
